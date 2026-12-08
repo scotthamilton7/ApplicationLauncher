@@ -62,6 +62,25 @@ public class AppWindow extends JFrame {
         return new Sidebar(this, categories.toArray(new Category[0]));
     }
 
+    public void refreshAfterConfigChange(Category categoryToShow) {
+        // Rebuild sidebar so new or deleted categories appear immediately
+        BorderLayout layout = (BorderLayout) getContentPane().getLayout();
+        Component oldSidebar = layout.getLayoutComponent(BorderLayout.WEST);
+        if (oldSidebar != null) {
+            remove(oldSidebar);
+        }
+        add(createSidebar(), BorderLayout.WEST);
+
+        if (categoryToShow != null) {
+            setContent(new CategoryPage(categoryToShow));
+        } else {
+            setContent(new SettingsPage()); // Or an empty-state page if all apps were deleted
+        }
+
+        revalidate();
+        repaint();
+    }
+
     /**
      * Creates a {@link JPanel} to display the current in view {@link ContentPage}.
      * The layout is set to {@link BorderLayout} and the background is set to {@code BACKGROUND_SECONDARY}
@@ -86,4 +105,7 @@ public class AppWindow extends JFrame {
         pnlContentContainer.repaint();
     }
 
+    public List<Category> getCategories() {
+        return categories;
+    }
 }

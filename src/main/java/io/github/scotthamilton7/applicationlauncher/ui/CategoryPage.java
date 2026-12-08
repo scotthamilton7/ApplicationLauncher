@@ -6,6 +6,8 @@ import io.github.scotthamilton7.applicationlauncher.structures.Category;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 /**
  * Subclass of {@link ContentPage} to display applications in a given category
@@ -41,7 +43,10 @@ public class CategoryPage extends ContentPage {
         appPanel.setOpaque(false);
         appPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        for (App app : category.getApps()) {
+        ArrayList<App> sortedApps = new ArrayList<>(category.getApps());
+        sortedApps.sort(Comparator.comparing(App::getName, String.CASE_INSENSITIVE_ORDER));
+
+        for (App app : sortedApps) {
             appPanel.add(new AppCard(app));
         }
 

@@ -43,7 +43,7 @@ public class AppCard extends JPanel {
         add(createDescription());
 
         add(Box.createVerticalGlue());
-        add(createLaunchButton());
+        add(createButtonRow());
     }
 
     /**
@@ -108,17 +108,26 @@ public class AppCard extends JPanel {
         return new SubTitle(app.getDescription(), new EmptyBorder(0, 10, 8, 10));
     }
 
+    private JPanel createButtonRow() {
+        JPanel row = new JPanel(new BorderLayout(6, 0));
+        row.setOpaque(false);
+        row.setAlignmentX(Component.LEFT_ALIGNMENT);
+        row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
+        row.setPreferredSize(new Dimension(Integer.MAX_VALUE, 32));
+
+        row.add(createLaunchButton(), BorderLayout.CENTER);
+        row.add(createConfigButton(), BorderLayout.EAST);
+
+        return row;
+    }
+
     /**
      * Create a {@link JButton} which launches the application
      * @return the application launch button
      */
     private JButton createLaunchButton() {
         JButton btnLaunch = new JButton("Launch");
-
-        // Ensure BoxLayout stretches the button horizontally
-        btnLaunch.setAlignmentX(Component.LEFT_ALIGNMENT);
-        btnLaunch.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
-        btnLaunch.setPreferredSize(new Dimension(Integer.MAX_VALUE, 32));
+        btnLaunch.setToolTipText("Launch " + app.getName());
 
         // Center text and set cursor
         btnLaunch.setHorizontalAlignment(SwingConstants.CENTER);
@@ -128,9 +137,10 @@ public class AppCard extends JPanel {
         // FlatLaf styling: rounded corners, outline border, and custom padding
         btnLaunch.putClientProperty("FlatLaf.style", "arc: 12; " +
                 "borderWidth: 1; " +
-                "borderColor: #d8dde3; " +
-                "background: #ffffff; " +
-                "hoverBackground: #f0f2f5; " +
+                "background: #eff6ff; " +
+                "foreground: #1d4ed8;" +
+                "borderColor: #bfdbfe;" +
+                "hoverBackground: #dbeafe; " +
                 "margin: 4,8,4,8"
         );
 
@@ -143,6 +153,36 @@ public class AppCard extends JPanel {
         });
 
         return btnLaunch;
+    }
+
+    private JButton createConfigButton() {
+        JButton btnConfig = new JButton("⋮");
+        btnConfig.setToolTipText("Configure " + app.getName());
+
+        // Fixed 32x32 square to match the Launch button's height
+        Dimension size = new Dimension(32, 32);
+        btnConfig.setPreferredSize(size);
+        btnConfig.setMinimumSize(size);
+        btnConfig.setMaximumSize(size);
+
+        btnConfig.setFocusPainted(false);
+        btnConfig.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        // Match the Launch button's FlatLaf style with zero horizontal padding so the icon centers cleanly
+        btnConfig.putClientProperty("FlatLaf.style", "arc: 12; " +
+                "borderWidth: 1; " +
+                "borderColor: #d8dde3; " +
+                "background: #ffffff; " +
+                "hoverBackground: #f0f2f5; " +
+                "margin: 0,0,0,0"
+        );
+
+        btnConfig.addActionListener(e -> {
+            AppWindow window = (AppWindow) SwingUtilities.getWindowAncestor(this);
+            new AppConfigDialog(window, window.getCategories(), app);
+        });
+
+        return btnConfig;
     }
 
 }

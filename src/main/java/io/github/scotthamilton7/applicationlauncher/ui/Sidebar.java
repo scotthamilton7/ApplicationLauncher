@@ -6,6 +6,8 @@ import io.github.scotthamilton7.applicationlauncher.structures.Category;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Subclass of {@link JPanel} for the application's sidebar
@@ -119,9 +121,7 @@ public class Sidebar extends JPanel {
                     BUTTON_IMAGE_HEIGHT
             );
 
-            btn.addActionListener(e -> {
-                window.setContent(new CategoryPage(category));
-            });
+            btn.addActionListener(e -> window.setContent(new CategoryPage(category)));
 
             navigation.add(btn);
         }
@@ -142,9 +142,7 @@ public class Sidebar extends JPanel {
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT
         );
-        btnSettings.addActionListener(e -> {
-                window.setContent(new SettingsPage());
-        });
+        btnSettings.addActionListener(e -> window.setContent(new SettingsPage()));
         navigation.add(btnSettings);
 
         SidebarButton btnAbout = new SidebarButton(
@@ -153,10 +151,17 @@ public class Sidebar extends JPanel {
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT
         );
-        btnAbout.addActionListener(e -> {
-            window.setContent(new AboutPage(window));
-        });
+        btnAbout.addActionListener(e -> window.setContent(new AboutPage(window)));
         navigation.add(btnAbout);
+
+        SidebarButton btnNewApp = new SidebarButton(
+                "Add App",
+                "/icons/imgNew.png",
+                BUTTON_IMAGE_WIDTH,
+                BUTTON_IMAGE_HEIGHT
+        );
+        btnNewApp.addActionListener(e -> new AppConfigDialog(window, new ArrayList<>(List.of(categories))));
+        navigation.add(btnNewApp);
     }
 
     /**
