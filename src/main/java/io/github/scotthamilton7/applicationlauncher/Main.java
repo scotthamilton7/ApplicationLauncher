@@ -15,7 +15,7 @@ public class Main {
     /**
      * Initializes FlatLaf and creates application window
      */
-    void main() {
+    public static void main(String[] args) {
         FlatLightLaf.setup();
 
         SwingUtilities.invokeLater(() -> {
