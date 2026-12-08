@@ -10,8 +10,14 @@ A clean, modern desktop application launcher built with Java Swing and styled us
 - **HiDPI-Ready Icons:** Custom `SharpImageIcon` implementation scales icons cleanly on high-resolution screens using display-level affine transformations.
 - **Cross-Platform Path Support:** Standard configuration and cache path resolution across Linux/Unix, Windows, and macOS.
 - **Simple CSV Configuration:** Populate and edit launcher items easily through an `apps.csv` configuration file.
+- **In-App Configuration:** Configuration dialog to create, edit, and delete apps from the launcher.
+- **Read-Only Mode:** Optionally lock down editing controls at startup using command-line arguments.
 
+## Command-Line Arguments
 
+| Argument    | Description                                                                                                                 | Default                    |
+|-------------|-----------------------------------------------------------------------------------------------------------------------------|----------------------------|
+| `--no-edit` | Launches the application in read-only mode, hiding the **New App** sidebar button and individual app configuration buttons. | Editing enabled            |
 
 ## Configuration
 
@@ -73,6 +79,11 @@ To use custom icons:
 2. Run the application:
    ```bash
    mvn exec:java -Dexec.mainClass="io.github.scotthamilton7.applicationlauncher.Main"
+   ```
+   
+3. To run with command-line arguments (such as `--no-edit`):
+   ```bash
+   mvn exec:java -Dexec.mainClass="io.github.scotthamilton7.applicationlauncher.Main" -Dexec.args="--no-edit"
    ```
 
 **Note:** When running the application on a Linux desktop with a high resolution display with scaling set above 100%, I found it was better to run: 

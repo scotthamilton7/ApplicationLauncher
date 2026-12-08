@@ -20,11 +20,17 @@ public class CategoryPage extends ContentPage {
     private final Category category;
 
     /**
+     * Determines whether apps can be added, edited, and deleted
+     */
+    private final boolean allowEdit;
+
+    /**
      * Constructs a {@link CategoryPage} displaying applications within the specified category
      * @param category the specified category to display
      */
-    public CategoryPage(Category category) {
+    public CategoryPage(Category category, boolean allowEdit) {
         this.category = category;
+        this.allowEdit = allowEdit;
 
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
@@ -47,7 +53,7 @@ public class CategoryPage extends ContentPage {
         sortedApps.sort(Comparator.comparing(App::getName, String.CASE_INSENSITIVE_ORDER));
 
         for (App app : sortedApps) {
-            appPanel.add(new AppCard(app));
+            appPanel.add(new AppCard(app, allowEdit));
         }
 
         SmoothScrollPane scrollPane = new SmoothScrollPane(appPanel);

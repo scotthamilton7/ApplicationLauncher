@@ -24,10 +24,17 @@ public class AppWindow extends JFrame {
     private List<Category> categories;
 
     /**
+     * Determines whether apps can be added, edited, and deleted
+     */
+    private final boolean allowEdit;
+
+    /**
      * Constructs an {@link AppWindow} and adds a sidebar and content panel
      */
-    public AppWindow() {
+    public AppWindow(boolean allowEdit) {
         configureWindow();
+
+        this.allowEdit = allowEdit;
 
         try {
             this.categories = AppConfig.loadCategories();
@@ -38,7 +45,7 @@ public class AppWindow extends JFrame {
 
         add(createSidebar(), BorderLayout.WEST);
         add(createContentPanel(), BorderLayout.CENTER);
-        if (!categories.isEmpty()) setContent(new CategoryPage(categories.getFirst()));
+        if (!categories.isEmpty()) setContent(new CategoryPage(categories.getFirst(), allowEdit));
 
         setVisible(true);
     }
@@ -59,7 +66,7 @@ public class AppWindow extends JFrame {
      * @return the new sidebar
      */
     private JPanel createSidebar() {
-        return new Sidebar(this, categories.toArray(new Category[0]));
+        return new Sidebar(this, categories.toArray(new Category[0]), allowEdit);
     }
 
     public void refreshAfterConfigChange(Category categoryToShow) {
@@ -72,7 +79,7 @@ public class AppWindow extends JFrame {
         add(createSidebar(), BorderLayout.WEST);
 
         if (categoryToShow != null) {
-            setContent(new CategoryPage(categoryToShow));
+            setContent(new CategoryPage(categoryToShow, allowEdit));
         } else {
             setContent(new SettingsPage()); // Or an empty-state page if all apps were deleted
         }
