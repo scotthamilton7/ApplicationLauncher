@@ -1,15 +1,11 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
 import io.github.scotthamilton7.applicationlauncher.io.AppConfig;
-import io.github.scotthamilton7.applicationlauncher.structures.App;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -42,7 +38,7 @@ public class AppWindow extends JFrame {
 
         add(createSidebar(), BorderLayout.WEST);
         add(createContentPanel(), BorderLayout.CENTER);
-        setContent(new CategoryPage(categories.getFirst()));
+        if (!categories.isEmpty()) setContent(new CategoryPage(categories.getFirst()));
 
         setVisible(true);
     }

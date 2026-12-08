@@ -60,31 +60,28 @@ To use custom icons:
 
 ## Prerequisites & Building
 
-- **Java Development Kit (JDK):** JDK 17 or later.
-- **FlatLaf Dependency:** `flatlaf-3.7.2.jar` (located under `lib/`).
+- **Java Development Kit (JDK):** JDK 21 or later
+- **Apache Maven:** 3.8 or later
 
-### Compiling and Running via Command Line
+### Compiling and Running via Maven
 
-1. Compile the sources:
+1. Build the project:
+   ```bash
+   mvn clean package
    ```
-   javac -cp "lib/flatlaf-3.7.2.jar:res" -d out/production/ApplicationLauncher $(find src -name "*.java")
-   ```
-2. Copy resources (icons and license text) to the output folder:
-   ```
-   cp -r res/* out/production/ApplicationLauncher/
-   ```
-3. Run the application:
-   ```
-   java -cp "out/production/ApplicationLauncher:lib/flatlaf-3.7.2.jar" io.github.scotthamilton7.applicationlauncher.Main
+
+2. Run the application:
+   ```bash
+   mvn exec:java -Dexec.mainClass="io.github.scotthamilton7.applicationlauncher.Main"
    ```
 
 **Note:** When running the application on a Linux desktop with a high resolution display with scaling set above 100%, I found it was better to run: 
-```
-   java -Dsun.java2d.uiScale=2 -cp "out/production/ApplicationLauncher:lib/flatlaf-3.7.2.jar" io.github.scotthamilton7.applicationlauncher.Main
+```bash
+   mvn exec:java -Dexec.mainClass="io.github.scotthamilton7.applicationlauncher.Main" -Dsun.java2d.uiScale=2
 ```
 Which scales the application GUI to 200%. Change the `uiScale=2` as required. (E.g. `uiScale=1.5` sets the scaling to 150%).
 
-(If using an IDE like IntelliJ IDEA or Eclipse, import the project root, ensure `lib/flatlaf-3.7.2.jar` is added as a module library, mark `res` as a resources root, and run `io.github.scotthamilton7.applicationlauncher.Main`.)
+(If using an IDE like IntelliJ IDEA, open or import the root `pom.xml` as a Maven project. Dependencies and `src/main/resources` will be configured automatically. Then run `io.github.scotthamilton7.applicationlauncher.Main`.)
 
 
 ## System Support
