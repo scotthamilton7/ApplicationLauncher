@@ -6,6 +6,8 @@ import io.github.scotthamilton7.applicationlauncher.structures.Category;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Subclass of {@link JPanel} for the application's sidebar
@@ -36,13 +38,19 @@ public class Sidebar extends JPanel {
     private final Category[] categories;
 
     /**
+     * Determines whether apps can be added, edited, and deleted
+     */
+    private final boolean allowEdit;
+
+    /**
      * Constructs the application sidebar
      * @param window The {@link AppWindow} to create the sidebar for
      * @param categories The categories to display in the navigation panel
      */
-    public Sidebar(AppWindow window, Category[] categories) {
+    public Sidebar(AppWindow window, Category[] categories, boolean allowEdit) {
         this.window = window;
         this.categories = categories;
+        this.allowEdit = allowEdit;
 
         configure();
 
@@ -119,9 +127,7 @@ public class Sidebar extends JPanel {
                     BUTTON_IMAGE_HEIGHT
             );
 
-            btn.addActionListener(e -> {
-                window.setContent(new CategoryPage(category));
-            });
+            btn.addActionListener(e -> window.setContent(new CategoryPage(category, allowEdit)));
 
             navigation.add(btn);
         }
@@ -142,9 +148,7 @@ public class Sidebar extends JPanel {
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT
         );
-        btnSettings.addActionListener(e -> {
-                window.setContent(new SettingsPage());
-        });
+        btnSettings.addActionListener(e -> window.setContent(new SettingsPage()));
         navigation.add(btnSettings);
 
         SidebarButton btnAbout = new SidebarButton(
@@ -153,10 +157,20 @@ public class Sidebar extends JPanel {
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT
         );
-        btnAbout.addActionListener(e -> {
-            window.setContent(new AboutPage(window));
-        });
+        btnAbout.addActionListener(e -> window.setContent(new AboutPage(window)));
         navigation.add(btnAbout);
+
+        // If allowEdit is set to false return here to prevent new app button being created
+        if (!allowEdit) return;
+
+        SidebarButton btnNewApp = new SidebarButton(
+                "Add App",
+                "/icons/imgNew.png",
+                BUTTON_IMAGE_WIDTH,
+                BUTTON_IMAGE_HEIGHT
+        );
+        btnNewApp.addActionListener(e -> new AppConfigDialog(window, new ArrayList<>(List.of(categories))));
+        navigation.add(btnNewApp);
     }
 
     /**

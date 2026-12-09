@@ -103,4 +103,48 @@ public final class AppConfig {
         // Otherwise, default play icon will be used
     }
 
+    public static void saveCategories(List<Category> categories) throws IOException {
+        Path appPath = AppPaths.getConfigDirectory().resolve(APP_LIST_PATH);
+
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(appPath.toFile(), StandardCharsets.UTF_8))) {
+            // Write column headings
+            bw.write(String.join(
+                    COMMA_DELIMITER,
+                    "id", "name", "description", "command", "arguments", "icon", "category"
+            ));
+            bw.newLine();
+
+            // Write each app
+            for (Category category : categories) {
+                for (App app : category.getApps()) {
+                    // Join arguments with ARGUMENT_DELIMITER
+                    String rawArgs = (app.getArguments() == null || app.getArguments().isEmpty())
+                            ? ""
+                            : String.join(ARGUMENT_DELIMITER, app.getArguments());
+
+                    bw.write(String.join(
+                            COMMA_DELIMITER,
+                            safeField(app.getId()),
+                            safeField(app.getName()),
+                            safeField(app.getDescription()),
+                            safeField(app.getCommand()),
+                            safeField(rawArgs),
+                            safeField(app.getRawIconPath()),
+                            safeField(category.getName())
+                    ));
+                    bw.newLine();
+                }
+            }
+        }
+    }
+
+    private static String safeField(String value) {
+        if (value == null) return "";
+
+        return value.replace(COMMA_DELIMITER, "")
+                .replace("\r", "")
+                .replace("\n", " ")
+                .trim();
+    }
+
 }

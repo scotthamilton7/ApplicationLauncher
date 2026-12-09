@@ -5,6 +5,7 @@ import io.github.scotthamilton7.applicationlauncher.ui.AppWindow;
 import com.formdev.flatlaf.FlatLightLaf;
 
 import javax.swing.*;
+import java.util.Arrays;
 
 /**
  * Entry point for the Application Launcher
@@ -16,6 +17,8 @@ public class Main {
      * Initializes FlatLaf and creates application window
      */
     public static void main(String[] args) {
+        boolean allowEdit = Arrays.stream(args).noneMatch("--no-edit"::equals);
+
         FlatLightLaf.setup();
 
         SwingUtilities.invokeLater(() -> {
@@ -25,7 +28,7 @@ public class Main {
                 System.err.println("Failed to initialise FlatLaf");
             }
 
-            new AppWindow();
+            new AppWindow(allowEdit);
         });
     }
 

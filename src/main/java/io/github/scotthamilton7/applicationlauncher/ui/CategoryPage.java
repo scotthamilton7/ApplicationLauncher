@@ -6,6 +6,8 @@ import io.github.scotthamilton7.applicationlauncher.structures.Category;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 /**
  * Subclass of {@link ContentPage} to display applications in a given category
@@ -18,11 +20,17 @@ public class CategoryPage extends ContentPage {
     private final Category category;
 
     /**
+     * Determines whether apps can be added, edited, and deleted
+     */
+    private final boolean allowEdit;
+
+    /**
      * Constructs a {@link CategoryPage} displaying applications within the specified category
      * @param category the specified category to display
      */
-    public CategoryPage(Category category) {
+    public CategoryPage(Category category, boolean allowEdit) {
         this.category = category;
+        this.allowEdit = allowEdit;
 
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
@@ -41,8 +49,11 @@ public class CategoryPage extends ContentPage {
         appPanel.setOpaque(false);
         appPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        for (App app : category.getApps()) {
-            appPanel.add(new AppCard(app));
+        ArrayList<App> sortedApps = new ArrayList<>(category.getApps());
+        sortedApps.sort(Comparator.comparing(App::getName, String.CASE_INSENSITIVE_ORDER));
+
+        for (App app : sortedApps) {
+            appPanel.add(new AppCard(app, allowEdit));
         }
 
         SmoothScrollPane scrollPane = new SmoothScrollPane(appPanel);

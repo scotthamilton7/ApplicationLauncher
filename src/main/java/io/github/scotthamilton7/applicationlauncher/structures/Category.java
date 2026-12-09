@@ -53,6 +53,10 @@ public class Category {
         apps.add(app);
     }
 
+    public boolean removeApp(App app) {
+        return this.apps.remove(app);
+    }
+
     /**
      * Returns the list of applications belonging to this category.
      * The list is returned in an unmodifiable form.
