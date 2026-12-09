@@ -1,6 +1,7 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
 import io.github.scotthamilton7.applicationlauncher.io.AppConfig;
+import io.github.scotthamilton7.applicationlauncher.io.SettingsStorage;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
 
 import javax.swing.*;
@@ -24,17 +25,10 @@ public class AppWindow extends JFrame {
     private List<Category> categories;
 
     /**
-     * Determines whether apps can be added, edited, and deleted
-     */
-    private final boolean allowEdit;
-
-    /**
      * Constructs an {@link AppWindow} and adds a sidebar and content panel
      */
-    public AppWindow(boolean allowEdit) {
+    public AppWindow() {
         configureWindow();
-
-        this.allowEdit = allowEdit;
 
         try {
             this.categories = AppConfig.loadCategories();
@@ -45,7 +39,7 @@ public class AppWindow extends JFrame {
 
         add(createSidebar(), BorderLayout.WEST);
         add(createContentPanel(), BorderLayout.CENTER);
-        if (!categories.isEmpty()) setContent(new CategoryPage(categories.getFirst(), allowEdit));
+        if (!categories.isEmpty()) setContent(new CategoryPage(categories.getFirst()));
 
         setVisible(true);
     }
@@ -66,7 +60,7 @@ public class AppWindow extends JFrame {
      * @return the new sidebar
      */
     private JPanel createSidebar() {
-        return new Sidebar(this, categories.toArray(new Category[0]), allowEdit);
+        return new Sidebar(this, categories.toArray(new Category[0]));
     }
 
     public void refreshAfterConfigChange(Category categoryToShow) {
@@ -79,10 +73,24 @@ public class AppWindow extends JFrame {
         add(createSidebar(), BorderLayout.WEST);
 
         if (categoryToShow != null) {
-            setContent(new CategoryPage(categoryToShow, allowEdit));
+            setContent(new CategoryPage(categoryToShow));
         } else {
             setContent(new SettingsPage()); // Or an empty-state page if all apps were deleted
         }
+
+        revalidate();
+        repaint();
+    }
+
+    public void reloadUI() {
+        BorderLayout layout = (BorderLayout) getContentPane().getLayout();
+        Component oldSidebar = layout.getLayoutComponent(BorderLayout.WEST);
+        if (oldSidebar != null) {
+            remove(oldSidebar);
+        }
+        add(createSidebar(), BorderLayout.WEST);
+
+        setContent(new SettingsPage());
 
         revalidate();
         repaint();

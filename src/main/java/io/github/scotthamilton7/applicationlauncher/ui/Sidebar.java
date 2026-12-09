@@ -1,7 +1,10 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
 import io.github.scotthamilton7.applicationlauncher.info.AppDetails;
+import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
+import io.github.scotthamilton7.applicationlauncher.io.TextManager;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
+import org.w3c.dom.Text;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -38,19 +41,13 @@ public class Sidebar extends JPanel {
     private final Category[] categories;
 
     /**
-     * Determines whether apps can be added, edited, and deleted
-     */
-    private final boolean allowEdit;
-
-    /**
      * Constructs the application sidebar
      * @param window The {@link AppWindow} to create the sidebar for
      * @param categories The categories to display in the navigation panel
      */
-    public Sidebar(AppWindow window, Category[] categories, boolean allowEdit) {
+    public Sidebar(AppWindow window, Category[] categories) {
         this.window = window;
         this.categories = categories;
-        this.allowEdit = allowEdit;
 
         configure();
 
@@ -72,8 +69,8 @@ public class Sidebar extends JPanel {
      * @return the configured {@link TitleLabel}
      */
     private JLabel createSidebarTitle() {
-        TitleLabel lblTitle = new TitleLabel(AppDetails.SIDEBAR_TITLE);
-        lblTitle.setBorder(new EmptyBorder(25, 10, 25, 10));
+        TitleLabel lblTitle = new TitleLabel(TextManager.get("title.app"));
+        lblTitle.setBorder(new EmptyBorder(25, 20, 25, 10));
         return lblTitle;
     }
 
@@ -111,7 +108,7 @@ public class Sidebar extends JPanel {
      * @param navigation The panel that the category buttons have to be added to
      */
     private void addCategoriesSection(JPanel navigation) {
-        navigation.add(createSectionLabel("Categories"));
+        navigation.add(createSectionLabel(TextManager.get("title.categories")));
 
         if (categories.length < 1) {
             navigation.add(new InfoLabel("No categories"));
@@ -127,7 +124,7 @@ public class Sidebar extends JPanel {
                     BUTTON_IMAGE_HEIGHT
             );
 
-            btn.addActionListener(e -> window.setContent(new CategoryPage(category, allowEdit)));
+            btn.addActionListener(e -> window.setContent(new CategoryPage(category)));
 
             navigation.add(btn);
         }
@@ -140,10 +137,10 @@ public class Sidebar extends JPanel {
      * @param navigation The panel that the buttons have to be added to
      */
     private void addSettingsSection(JPanel navigation) {
-        navigation.add(createSectionLabel("Settings"));
+        navigation.add(createSectionLabel(TextManager.get("title.settings")));
 
         SidebarButton btnSettings = new SidebarButton(
-                "Settings",
+                TextManager.get("title.settings"),
                 "/icons/imgSettings.png",
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT
@@ -152,7 +149,7 @@ public class Sidebar extends JPanel {
         navigation.add(btnSettings);
 
         SidebarButton btnAbout = new SidebarButton(
-                "About",
+                TextManager.get("title.about"),
                 "/icons/imgAbout.png",
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT
@@ -161,10 +158,10 @@ public class Sidebar extends JPanel {
         navigation.add(btnAbout);
 
         // If allowEdit is set to false return here to prevent new app button being created
-        if (!allowEdit) return;
+        if (!AppSettings.isAllowEdit()) return;
 
         SidebarButton btnNewApp = new SidebarButton(
-                "Add App",
+                TextManager.get("title.new_app"),
                 "/icons/imgNew.png",
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT

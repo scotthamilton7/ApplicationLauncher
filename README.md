@@ -13,6 +13,28 @@ A clean, modern desktop application launcher built with Java Swing and styled us
 - **In-App Configuration:** Configuration dialog to create, edit, and delete apps from the launcher.
 - **Read-Only Mode:** Optionally lock down editing controls at startup using command-line arguments.
 
+## Supported Languages
+
+The display language can be configured in the application settings and currently supports:
+
+- English
+- Dutch
+- French
+- German
+- Italian
+- Spanish
+
+Translation files are stored in `src/main/resources/i18n/` as `.properties` files.
+
+> **Disclaimer:** Translations were generated using [DeepL](https://www.deepl.com/translator) and may contain inaccuracies. Corrections and additional language contributions are welcome.
+
+### Contributing a Translation
+
+To add another language or improve an existing translation:
+
+1. Copy `src/main/resources/i18n/messages.properties` to `messages_<lang>.properties` (e.g., `messages_pt.properties` for Portuguese) and translate the values.
+2. Add the language to the `Language` enum in `src/main/java/io/github/scotthamilton7/applicationlauncher/i18n/Language.java` and open a pull request.
+
 ## Command-Line Arguments
 
 | Argument    | Description                                                                                                                 | Default                    |
