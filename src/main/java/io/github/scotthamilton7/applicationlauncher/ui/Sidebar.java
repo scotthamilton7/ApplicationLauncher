@@ -2,7 +2,9 @@ package io.github.scotthamilton7.applicationlauncher.ui;
 
 import io.github.scotthamilton7.applicationlauncher.info.AppDetails;
 import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
+import io.github.scotthamilton7.applicationlauncher.io.TextManager;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
+import org.w3c.dom.Text;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -67,8 +69,8 @@ public class Sidebar extends JPanel {
      * @return the configured {@link TitleLabel}
      */
     private JLabel createSidebarTitle() {
-        TitleLabel lblTitle = new TitleLabel(AppDetails.SIDEBAR_TITLE);
-        lblTitle.setBorder(new EmptyBorder(25, 10, 25, 10));
+        TitleLabel lblTitle = new TitleLabel(TextManager.get("title.app", AppSettings.getLocale()));
+        lblTitle.setBorder(new EmptyBorder(25, 20, 25, 10));
         return lblTitle;
     }
 
@@ -106,7 +108,7 @@ public class Sidebar extends JPanel {
      * @param navigation The panel that the category buttons have to be added to
      */
     private void addCategoriesSection(JPanel navigation) {
-        navigation.add(createSectionLabel("Categories"));
+        navigation.add(createSectionLabel(TextManager.get("title.categories", AppSettings.getLocale())));
 
         if (categories.length < 1) {
             navigation.add(new InfoLabel("No categories"));
@@ -135,10 +137,10 @@ public class Sidebar extends JPanel {
      * @param navigation The panel that the buttons have to be added to
      */
     private void addSettingsSection(JPanel navigation) {
-        navigation.add(createSectionLabel("Settings"));
+        navigation.add(createSectionLabel(TextManager.get("title.settings", AppSettings.getLocale())));
 
         SidebarButton btnSettings = new SidebarButton(
-                "Settings",
+                TextManager.get("title.settings", AppSettings.getLocale()),
                 "/icons/imgSettings.png",
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT
@@ -147,7 +149,7 @@ public class Sidebar extends JPanel {
         navigation.add(btnSettings);
 
         SidebarButton btnAbout = new SidebarButton(
-                "About",
+                TextManager.get("title.about",  AppSettings.getLocale()),
                 "/icons/imgAbout.png",
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT

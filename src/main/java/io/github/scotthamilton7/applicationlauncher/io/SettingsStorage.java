@@ -22,7 +22,7 @@ public class SettingsStorage {
     public static void save() throws IOException {
         Properties properties = new Properties();
 
-        properties.setProperty("locale", String.valueOf(AppSettings.getLocale()));
+        properties.setProperty("locale", String.valueOf(AppSettings.getLocaleAsString()));
 
         try (Writer writer = Files.newBufferedWriter(getSettingsPath(), StandardCharsets.UTF_8)) {
             properties.store(writer, "Application Settings");

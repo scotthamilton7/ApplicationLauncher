@@ -1,6 +1,9 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
 import io.github.scotthamilton7.applicationlauncher.info.AppDetails;
+import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
+import io.github.scotthamilton7.applicationlauncher.io.TextManager;
+import org.w3c.dom.Text;
 
 import javax.swing.*;
 import java.awt.*;
@@ -34,7 +37,7 @@ public class AboutPage extends ContentPage {
 
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        TitleLabel title = new TitleLabel("About");
+        TitleLabel title = new TitleLabel(TextManager.get("title.about", AppSettings.getLocale()));
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
         title.setHorizontalAlignment(SwingConstants.LEFT);
         title.setMaximumSize(new Dimension(
@@ -102,14 +105,14 @@ public class AboutPage extends ContentPage {
      * with a link to the application's GitHub page
      */
     private void createVersionCard() {
-        InfoCard card = createCard("Version Information");
+        InfoCard card = createCard(TextManager.get("about.version_information",  AppSettings.getLocale()));
 
         card.add(new InfoLabel(
-                "App Version: v" + AppDetails.APP_VERSION
+                TextManager.get("about.app_version", AppSettings.getLocale(), AppDetails.APP_VERSION)
         ));
 
         card.add(new LinkLabel(
-                "Project GitHub",
+                TextManager.get("about.github", AppSettings.getLocale()),
                 "https://github.com/scotthamilton7/ApplicationLauncher"
         ));
 
@@ -121,20 +124,20 @@ public class AboutPage extends ContentPage {
      * used by the application.
      */
     private void createAttributionsCard() {
-        InfoCard card = createCard("Attributions");
+        InfoCard card = createCard(TextManager.get("about.attributions", AppSettings.getLocale()));
 
         card.add(new LinkLabel(
-                "Icons by Icons8",
+                TextManager.get("about.icons", AppSettings.getLocale()),
                 "https://icons8.com"
         ));
 
         card.add(new LinkLabel(
-                "Look and Feel by FlatLaf",
+                TextManager.get("about.laf", AppSettings.getLocale()),
                 "https://formdev.com"
         ));
 
         card.add(new LinkLabel(
-                "WrapLayout by tips4java",
+                TextManager.get("about.wrap_layout",  AppSettings.getLocale()),
                 "https://github.com/tips4java/tips4java"
         ));
 
@@ -145,10 +148,10 @@ public class AboutPage extends ContentPage {
      * Creates an info card containing a link to view third-party licenses.
      */
     private void createLicenseCard() {
-        InfoCard card = createCard("Licenses");
+        InfoCard card = createCard(TextManager.get("about.licenses",  AppSettings.getLocale()));
 
         LinkLabel licensesLink =
-                new LinkLabel("View third-party licenses", "");
+                new LinkLabel(TextManager.get("about.view_licenses", AppSettings.getLocale()), "");
 
         licensesLink.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override

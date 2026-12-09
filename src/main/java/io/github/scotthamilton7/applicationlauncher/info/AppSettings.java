@@ -1,5 +1,7 @@
 package io.github.scotthamilton7.applicationlauncher.info;
 
+import java.util.Locale;
+
 /**
  * Stores application-wide settings.
  */
@@ -16,7 +18,10 @@ public final class AppSettings {
     }
 
     private static String locale = "en";
-    public static String getLocale() {
+    public static Locale getLocale() {
+        return Locale.forLanguageTag(locale);
+    }
+    public static String getLocaleAsString() {
         return locale;
     }
     public static void setLocale(String val) {
