@@ -66,9 +66,10 @@ public class AppWindow extends JFrame {
     }
 
     public void refreshAfterConfigChange(Category categoryToShow) {
-        // Rebuild sidebar so new or deleted categories appear immediately
+        // Reload categories and apps from apps.csv
         reloadCategories();
 
+        // Reload sidebar
         BorderLayout layout = (BorderLayout) getContentPane().getLayout();
         Component oldSidebar = layout.getLayoutComponent(BorderLayout.WEST);
         if (oldSidebar != null) {
@@ -76,10 +77,19 @@ public class AppWindow extends JFrame {
         }
         add(createSidebar(), BorderLayout.WEST);
 
+        // Find refreshed category by its name
+        Category cat = null;
         if (categoryToShow != null) {
-            setContent(new CategoryPage(categoryToShow));
+            cat = categories.stream()
+                    .filter(c -> c.getName().equalsIgnoreCase(categoryToShow.getName()))
+                    .findFirst()
+                    .orElse(categories.isEmpty() ? null : categories.getFirst());
+        }
+
+        if (cat != null) {
+            setContent(new CategoryPage(cat));
         } else {
-            setContent(new SettingsPage()); // Or an empty-state page if all apps were deleted
+            setContent(new SettingsPage());
         }
 
         revalidate();
