@@ -7,6 +7,7 @@ import io.github.scotthamilton7.applicationlauncher.ui.AppWindow;
 import com.formdev.flatlaf.FlatLightLaf;
 
 import javax.swing.*;
+import java.awt.*;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -31,6 +32,11 @@ public class Main {
         }
 
         FlatLightLaf.setup();
+
+        Font base = UIManager.getFont("defaultFont");
+        if (base != null) {
+            UIManager.put("defaultFont", base.deriveFont(14f));
+        }
 
         SwingUtilities.invokeLater(() -> {
             try {
