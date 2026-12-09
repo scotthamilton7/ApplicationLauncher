@@ -1,6 +1,7 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
 import io.github.scotthamilton7.applicationlauncher.info.AppDetails;
+import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
 
 import javax.swing.*;
@@ -38,19 +39,13 @@ public class Sidebar extends JPanel {
     private final Category[] categories;
 
     /**
-     * Determines whether apps can be added, edited, and deleted
-     */
-    private final boolean allowEdit;
-
-    /**
      * Constructs the application sidebar
      * @param window The {@link AppWindow} to create the sidebar for
      * @param categories The categories to display in the navigation panel
      */
-    public Sidebar(AppWindow window, Category[] categories, boolean allowEdit) {
+    public Sidebar(AppWindow window, Category[] categories) {
         this.window = window;
         this.categories = categories;
-        this.allowEdit = allowEdit;
 
         configure();
 
@@ -127,7 +122,7 @@ public class Sidebar extends JPanel {
                     BUTTON_IMAGE_HEIGHT
             );
 
-            btn.addActionListener(e -> window.setContent(new CategoryPage(category, allowEdit)));
+            btn.addActionListener(e -> window.setContent(new CategoryPage(category)));
 
             navigation.add(btn);
         }
@@ -161,7 +156,7 @@ public class Sidebar extends JPanel {
         navigation.add(btnAbout);
 
         // If allowEdit is set to false return here to prevent new app button being created
-        if (!allowEdit) return;
+        if (!AppSettings.isAllowEdit()) return;
 
         SidebarButton btnNewApp = new SidebarButton(
                 "Add App",

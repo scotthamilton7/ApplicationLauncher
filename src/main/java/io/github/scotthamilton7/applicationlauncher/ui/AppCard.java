@@ -1,5 +1,6 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
+import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
 import io.github.scotthamilton7.applicationlauncher.launcher.Launcher;
 import io.github.scotthamilton7.applicationlauncher.structures.App;
 
@@ -30,17 +31,11 @@ public class AppCard extends JPanel {
     private final App app;
 
     /**
-     * Determines whether apps can be added, edited, and deleted
-     */
-    private final boolean allowEdit;
-
-    /**
      * Constructs an {@link AppCard} for a specified application
      * @param app the application to create the {@link AppCard} for
      */
-    public AppCard(App app, boolean allowEdit) {
+    public AppCard(App app) {
         this.app = app;
-        this.allowEdit = allowEdit;
 
         configureCard();
 
@@ -122,7 +117,7 @@ public class AppCard extends JPanel {
         row.setPreferredSize(new Dimension(Integer.MAX_VALUE, 32));
 
         row.add(createLaunchButton(), BorderLayout.CENTER);
-        if (allowEdit) row.add(createConfigButton(), BorderLayout.EAST);
+        if (AppSettings.isAllowEdit()) row.add(createConfigButton(), BorderLayout.EAST);
 
         return row;
     }
