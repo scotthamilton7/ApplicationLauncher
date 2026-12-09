@@ -1,8 +1,9 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 /**
  * Subclass of {@link JButton} styled and configured for use on a {@link Sidebar}
@@ -44,7 +45,21 @@ public class SidebarButton extends JButton {
 
         setPreferredSize(new Dimension(196, 42));
         setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
-        setBorder(new EmptyBorder(10, 12, 10, 12));
+
+        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        putClientProperty("FlatLaf.style",
+                "arc: 12; " +
+                "borderWidth: 0;"
+        );
+
+        addMouseListener(new MouseAdapter() {
+            public void mouseEntered(MouseEvent e) {
+                putClientProperty("FlatLaf.style", "arc: 12; borderWidth: 1;");
+            }
+            public void mouseExited(MouseEvent e) {
+                putClientProperty("FlatLaf.style", "arc: 12; borderWidth: 0;");
+            }
+        });
 
         setAlignmentX(Component.LEFT_ALIGNMENT);
         setHorizontalAlignment(SwingConstants.LEFT);
