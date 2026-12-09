@@ -4,8 +4,11 @@ import java.util.Locale;
 
 public enum Language {
     ENGLISH("en", "English"),
+    GERMAN("de", "Deutsch"),
     SPANISH("es", "Español"),
-    FRENCH("fr", "Français");
+    FRENCH("fr", "Français"),
+    ITALIAN("it", "Italiano"),
+    DUTCH("nl", "Nederlands");
 
     private final String tag;
     private final String displayName;
