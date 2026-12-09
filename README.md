@@ -2,6 +2,21 @@
 
 A clean, modern desktop application launcher built with Java Swing and styled using FlatLaf. It organises programs and shell commands into categorised cards with custom icons and launch arguments.
 
+## Table of Contents
+
+- [Features](#features)
+- [Supported Languages](#supported-languages)
+   - [Contributing a Translation](#contributing-a-translation)
+- [Command-Line Arguments](#command-line-arguments)
+- [Configuration](#configuration)
+   - [CSV Structure](#csv-structure)
+   - [Custom Icons](#custom-icons)
+- [Prerequisites & Building](#prerequisites--building)
+   - [Compiling and Running via Maven](#compiling-and-running-via-maven)
+- [System Support](#system-support)
+- [Attributions & Licenses](#attributions--licenses)
+- [Disclaimers](#disclaimers)
+
 ## Features
 
 - **Modern Flat UI:** Sleek, consistent look and feel using the FlatLaf Light theme.
@@ -78,9 +93,9 @@ firefox,Firefox Web Browser,Browse the World Wide Web,firefox,--new-window;https
 To use custom icons:
 
 1. Place the icon in the application's icon cache directory:
-    - **Linux/Unix:** `~/.local/share/io.github.scotthamilton7.applicationlauncher/icons/` (or `$XDG_DATA_HOME/...`)
-    - **Windows:** `%LOCALAPPDATA%\io.github.scotthamilton7.applicationlauncher\icons\`
-    - **macOS:** `~/Library/Caches/io.github.scotthamilton7.applicationlauncher/icons/`
+   - **Linux/Unix:** `~/.local/share/io.github.scotthamilton7.applicationlauncher/icons/` (or `$XDG_DATA_HOME/...`)
+   - **Windows:** `%LOCALAPPDATA%\io.github.scotthamilton7.applicationlauncher\icons\`
+   - **macOS:** `~/Library/Caches/io.github.scotthamilton7.applicationlauncher/icons/`
 2. Reference the filename directly in the `icon` column of your `apps.csv`.
 3. Alternatively, supply an absolute path to the image file. If left blank or unfound, a default play icon is used.
 
@@ -102,13 +117,13 @@ To use custom icons:
    ```bash
    mvn exec:java -Dexec.mainClass="io.github.scotthamilton7.applicationlauncher.Main"
    ```
-   
+
 3. To run with command-line arguments (such as `--no-edit`):
    ```bash
    mvn exec:java -Dexec.mainClass="io.github.scotthamilton7.applicationlauncher.Main" -Dexec.args="--no-edit"
    ```
 
-**Note:** When running the application on a Linux desktop with a high resolution display with scaling set above 100%, I found it was better to run: 
+**Note:** When running the application on a Linux desktop with a high resolution display with scaling set above 100%, I found it was better to run:
 ```bash
    mvn exec:java -Dexec.mainClass="io.github.scotthamilton7.applicationlauncher.Main" -Dsun.java2d.uiScale=2
 ```
@@ -134,6 +149,6 @@ Full license terms can be viewed within the application under **About > View thi
 
 
 
-## Disclaimer
+## Disclaimers
 
 Some of this documentation has been partially generated using AI. All commands have been verified to work correctly.
