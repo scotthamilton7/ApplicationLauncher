@@ -42,6 +42,7 @@ public class SidebarButton extends JButton {
         setForeground(Colors.TEXT_PRIMARY);
         setBackground(Colors.BACKGROUND_TERTIARY);
 
+        setPreferredSize(new Dimension(196, 42));
         setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
         setBorder(new EmptyBorder(10, 12, 10, 12));
 

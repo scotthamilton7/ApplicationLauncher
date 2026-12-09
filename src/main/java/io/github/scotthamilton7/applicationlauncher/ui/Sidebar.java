@@ -69,7 +69,7 @@ public class Sidebar extends JPanel {
      * @return the configured {@link TitleLabel}
      */
     private JLabel createSidebarTitle() {
-        TitleLabel lblTitle = new TitleLabel(TextManager.get("title.app", AppSettings.getLocale()));
+        TitleLabel lblTitle = new TitleLabel(TextManager.get("title.app"));
         lblTitle.setBorder(new EmptyBorder(25, 20, 25, 10));
         return lblTitle;
     }
@@ -108,7 +108,7 @@ public class Sidebar extends JPanel {
      * @param navigation The panel that the category buttons have to be added to
      */
     private void addCategoriesSection(JPanel navigation) {
-        navigation.add(createSectionLabel(TextManager.get("title.categories", AppSettings.getLocale())));
+        navigation.add(createSectionLabel(TextManager.get("title.categories")));
 
         if (categories.length < 1) {
             navigation.add(new InfoLabel("No categories"));
@@ -137,10 +137,10 @@ public class Sidebar extends JPanel {
      * @param navigation The panel that the buttons have to be added to
      */
     private void addSettingsSection(JPanel navigation) {
-        navigation.add(createSectionLabel(TextManager.get("title.settings", AppSettings.getLocale())));
+        navigation.add(createSectionLabel(TextManager.get("title.settings")));
 
         SidebarButton btnSettings = new SidebarButton(
-                TextManager.get("title.settings", AppSettings.getLocale()),
+                TextManager.get("title.settings"),
                 "/icons/imgSettings.png",
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT
@@ -149,7 +149,7 @@ public class Sidebar extends JPanel {
         navigation.add(btnSettings);
 
         SidebarButton btnAbout = new SidebarButton(
-                TextManager.get("title.about",  AppSettings.getLocale()),
+                TextManager.get("title.about"),
                 "/icons/imgAbout.png",
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT
@@ -161,7 +161,7 @@ public class Sidebar extends JPanel {
         if (!AppSettings.isAllowEdit()) return;
 
         SidebarButton btnNewApp = new SidebarButton(
-                "Add App",
+                TextManager.get("title.new_app"),
                 "/icons/imgNew.png",
                 BUTTON_IMAGE_WIDTH,
                 BUTTON_IMAGE_HEIGHT

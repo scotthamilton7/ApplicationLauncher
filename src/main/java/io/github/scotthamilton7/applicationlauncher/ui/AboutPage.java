@@ -3,7 +3,6 @@ package io.github.scotthamilton7.applicationlauncher.ui;
 import io.github.scotthamilton7.applicationlauncher.info.AppDetails;
 import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
 import io.github.scotthamilton7.applicationlauncher.io.TextManager;
-import org.w3c.dom.Text;
 
 import javax.swing.*;
 import java.awt.*;
@@ -37,7 +36,7 @@ public class AboutPage extends ContentPage {
 
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        TitleLabel title = new TitleLabel(TextManager.get("title.about", AppSettings.getLocale()));
+        TitleLabel title = new TitleLabel(TextManager.get("title.about"));
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
         title.setHorizontalAlignment(SwingConstants.LEFT);
         title.setMaximumSize(new Dimension(
@@ -108,11 +107,11 @@ public class AboutPage extends ContentPage {
         InfoCard card = createCard(TextManager.get("about.version_information",  AppSettings.getLocale()));
 
         card.add(new InfoLabel(
-                TextManager.get("about.app_version", AppSettings.getLocale(), AppDetails.APP_VERSION)
+                TextManager.get("about.app_version", AppDetails.APP_VERSION)
         ));
 
         card.add(new LinkLabel(
-                TextManager.get("about.github", AppSettings.getLocale()),
+                TextManager.get("about.github"),
                 "https://github.com/scotthamilton7/ApplicationLauncher"
         ));
 
@@ -124,15 +123,15 @@ public class AboutPage extends ContentPage {
      * used by the application.
      */
     private void createAttributionsCard() {
-        InfoCard card = createCard(TextManager.get("about.attributions", AppSettings.getLocale()));
+        InfoCard card = createCard(TextManager.get("about.attributions"));
 
         card.add(new LinkLabel(
-                TextManager.get("about.icons", AppSettings.getLocale()),
+                TextManager.get("about.icons"),
                 "https://icons8.com"
         ));
 
         card.add(new LinkLabel(
-                TextManager.get("about.laf", AppSettings.getLocale()),
+                TextManager.get("about.laf"),
                 "https://formdev.com"
         ));
 
@@ -151,7 +150,7 @@ public class AboutPage extends ContentPage {
         InfoCard card = createCard(TextManager.get("about.licenses",  AppSettings.getLocale()));
 
         LinkLabel licensesLink =
-                new LinkLabel(TextManager.get("about.view_licenses", AppSettings.getLocale()), "");
+                new LinkLabel(TextManager.get("about.view_licenses"), "");
 
         licensesLink.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override

@@ -1,5 +1,7 @@
 package io.github.scotthamilton7.applicationlauncher.info;
 
+import io.github.scotthamilton7.applicationlauncher.io.TextManager;
+
 import java.util.Locale;
 
 /**
@@ -25,7 +27,8 @@ public final class AppSettings {
         return locale;
     }
     public static void setLocale(String val) {
-        locale = val;
+        locale = (val != null && !val.isBlank()) ? val : "en";
+        TextManager.reload();
     }
 
 }

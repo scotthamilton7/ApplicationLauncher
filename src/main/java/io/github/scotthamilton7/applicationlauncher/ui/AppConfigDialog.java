@@ -1,9 +1,12 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
+import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
 import io.github.scotthamilton7.applicationlauncher.io.AppConfig;
 import io.github.scotthamilton7.applicationlauncher.io.AppPaths;
+import io.github.scotthamilton7.applicationlauncher.io.TextManager;
 import io.github.scotthamilton7.applicationlauncher.structures.App;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
+import org.w3c.dom.Text;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -72,7 +75,10 @@ public class AppConfigDialog extends JDialog {
      * @param existingApp the {@link App} to edit, or {@code null} to create a new entry
      */
     public AppConfigDialog(AppWindow parent, List<Category> categories, App existingApp) {
-        super(parent, existingApp == null ? "New Application" : "Edit " + existingApp.getName(), true);
+        super(parent, existingApp == null
+                ? TextManager.get("configure.title.new")
+                : TextManager.get("launcher.edit_app", existingApp.getName()),
+                true);
         this.parent = parent;
         this.categories = categories;
         this.existingApp = existingApp;
@@ -128,9 +134,12 @@ public class AppConfigDialog extends JDialog {
         textStack.setOpaque(false);
         textStack.setLayout(new BoxLayout(textStack, BoxLayout.Y_AXIS));
 
-        JLabel title = new TitleLabel(existingApp == null ? "New Application" : "Edit Application");
+        JLabel title = new TitleLabel(existingApp == null
+                ? TextManager.get("configure.title.new")
+                : TextManager.get("configure.title.edit")
+        );
         JLabel subtitle = new SubTitle(
-                "Configure the application's details",
+                TextManager.get("configure.description"),
                 new EmptyBorder(2, 10, 0, 0)
         );
 
@@ -158,7 +167,8 @@ public class AppConfigDialog extends JDialog {
         gbc.anchor = GridBagConstraints.NORTHWEST;
 
         // Row 0 & 1: Name (left) + Category (right)
-        txtName = createTextField("e.g., Firefox Web Browser");
+        txtName = createTextField(TextManager.get("configure.placeholders.name"));
+        txtName.setToolTipText((String) txtName.getClientProperty("JTextField.placeholderText"));
         cmbCategory = new JComboBox<>();
         cmbCategory.setEditable(true);
         cmbCategory.setPreferredSize(new Dimension(180, 32));
@@ -171,12 +181,12 @@ public class AppConfigDialog extends JDialog {
         gbc.gridx = 0;
         gbc.weightx = 0.6;
         gbc.insets = new Insets(0, 0, 4, 10);
-        form.add(createFieldLabel("Name *"), gbc);
+        form.add(createFieldLabel(TextManager.get("configure.labels.name") + " *"), gbc);
 
         gbc.gridx = 1;
         gbc.weightx = 0.4;
         gbc.insets = new Insets(0, 0, 4, 0);
-        form.add(createFieldLabel("Category *"), gbc);
+        form.add(createFieldLabel(TextManager.get("configure.labels.category") + " *"), gbc);
 
         gbc.gridy = 1;
         gbc.gridx = 0;
@@ -190,27 +200,31 @@ public class AppConfigDialog extends JDialog {
         form.add(cmbCategory, gbc);
 
         // Row 2 & 3: Description (full width)
-        txtDescription = createTextField("Brief summary shown on the app card");
-        addFullWidthRow(form, gbc, 2, "Description", txtDescription);
+        txtDescription = createTextField(TextManager.get("configure.placeholders.description"));
+        txtDescription.setToolTipText((String) txtDescription.getClientProperty("JTextField.placeholderText"));
+        addFullWidthRow(form, gbc, 2, TextManager.get("configure.labels.description"), txtDescription);
 
         // Row 4 & 5: Command + Browse
-        txtCommand = createTextField("e.g., firefox or /usr/bin/code");
+        txtCommand = createTextField(TextManager.get("configure.placeholders.command"));
+        txtCommand.setToolTipText((String) txtCommand.getClientProperty("JTextField.placeholderText"));
         JPanel commandRow = createBrowseRow(txtCommand, this::browseForCommand);
-        addFullWidthRow(form, gbc, 4, "Command *", commandRow);
+        addFullWidthRow(form, gbc, 4, TextManager.get("configure.labels.command") + " *", commandRow);
 
         // Row 6 & 7: Arguments
-        txtArguments = createTextField("e.g., --new-window;https://github.com (semicolon-separated)");
-        addFullWidthRow(form, gbc, 6, "Arguments", txtArguments);
+        txtArguments = createTextField(TextManager.get("configure.placeholders.arguments"));
+        txtArguments.setToolTipText((String) txtArguments.getClientProperty("JTextField.placeholderText"));
+        addFullWidthRow(form, gbc, 6, TextManager.get("configure.labels.arguments"), txtArguments);
 
         // Row 8 & 9: Icon + Browse + live preview listener
-        txtIcon = createTextField("Cached icon filename or full path (optional)");
+        txtIcon = createTextField(TextManager.get("configure.placeholders.icon"));
+        txtIcon.setToolTipText((String) txtIcon.getClientProperty("JTextField.placeholderText"));
         txtIcon.getDocument().addDocumentListener(new DocumentListener() {
             @Override public void insertUpdate(DocumentEvent e) { updateIconPreview(txtIcon.getText()); }
             @Override public void removeUpdate(DocumentEvent e) { updateIconPreview(txtIcon.getText()); }
             @Override public void changedUpdate(DocumentEvent e) { updateIconPreview(txtIcon.getText()); }
         });
         JPanel iconRow = createBrowseRow(txtIcon, this::browseForIcon);
-        addFullWidthRow(form, gbc, 8, "Icon", iconRow);
+        addFullWidthRow(form, gbc, 8, TextManager.get("configure.labels.icon"), iconRow);
 
         // Push fields cleanly to the top
         gbc.gridy = 10;
@@ -255,11 +269,11 @@ public class AppConfigDialog extends JDialog {
         JPanel row = new JPanel(new BorderLayout(6, 0));
         row.setOpaque(false);
 
-        JButton btnBrowse = new JButton("Browse...");
-        btnBrowse.setPreferredSize(new Dimension(100, 32));
+        JButton btnBrowse = new JButton(TextManager.get("configure.buttons.browse",  AppSettings.getLocale()) + "...");
         btnBrowse.setFocusPainted(false);
         btnBrowse.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        btnBrowse.putClientProperty("FlatLaf.style", "arc: 10; borderWidth: 1; borderColor: #d8dde3; background: #ffffff");
+        btnBrowse.putClientProperty("FlatLaf.style",
+                "arc: 10; borderWidth: 1; borderColor: #d8dde3; background: #ffffff; margin: 6, 14, 6, 14");
         btnBrowse.addActionListener(e -> onBrowse.run());
 
         row.add(field, BorderLayout.CENTER);
@@ -283,12 +297,18 @@ public class AppConfigDialog extends JDialog {
 
         // Left side: Delete button (only when editing)
         if (existingApp != null) {
-            JButton btnDelete = new JButton("Delete");
-            btnDelete.setPreferredSize(new Dimension(85, 32));
+            JButton btnDelete = new JButton(TextManager.get("configure.buttons.delete"));
             btnDelete.setFocusPainted(false);
             btnDelete.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             btnDelete.putClientProperty("FlatLaf.style",
-                    "arc: 10; borderWidth: 1; borderColor: #fecaca; background: #fef2f2; foreground: #dc2626; hoverBackground: #fee2e2");
+                    "arc: 10; " +
+                    "borderWidth: 1; " +
+                    "borderColor: #fecaca; " +
+                    "background: #fef2f2; " +
+                    "foreground: #dc2626; " +
+                    "hoverBackground: #fee2e2; " +
+                    "margin: 6, 14, 6, 14"
+            );
             btnDelete.addActionListener(e -> handleDelete());
             footer.add(btnDelete, BorderLayout.WEST);
         }
@@ -297,31 +317,37 @@ public class AppConfigDialog extends JDialog {
         JPanel rightButtons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         rightButtons.setOpaque(false);
 
-        JButton btnCancel = new JButton("Cancel");
-        btnCancel.setPreferredSize(new Dimension(85, 32));
+        JButton btnCancel = new JButton(TextManager.get("configure.buttons.cancel"));
         btnCancel.setFocusPainted(false);
         btnCancel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btnCancel.putClientProperty("FlatLaf.style",
-                "arc: 10; borderWidth: 1; borderColor: #d8dde3; background: #ffffff; hoverBackground: #f0f2f5");
+                "arc: 10; " +
+                "borderWidth: 1; " +
+                "borderColor: #d8dde3; " +
+                "background: #ffffff; " +
+                "hoverBackground: #f0f2f5; " +
+                "margin: 6, 14, 6, 14"
+        );
         btnCancel.addActionListener(e -> dispose());
 
-        JButton btnSave = new JButton("Save");
-        btnSave.setPreferredSize(new Dimension(90, 32));
+        JButton btnSave = new JButton(TextManager.get("configure.buttons.save"));
         btnSave.setFont(btnSave.getFont().deriveFont(Font.BOLD));
         btnSave.setFocusPainted(false);
         btnSave.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btnSave.putClientProperty("FlatLaf.style",
                 "arc: 10; " +
-                        "borderWidth: 0; " +
-                        "background: #2563eb; " +
-                        "foreground: #ffffff; " +
-                        "hoverBackground: #1d4ed8; " +
-                        "pressedBackground: #1e40af; " +
-                        "default.background: #2563eb; " +
-                        "default.foreground: #ffffff; " +
-                        "default.hoverBackground: #1d4ed8; " +
-                        "default.pressedBackground: #1e40af; " +
-                        "default.borderWidth: 0"
+                "borderWidth: 0; " +
+                "background: #2563eb; " +
+                "foreground: #ffffff; " +
+                "hoverBackground: #1d4ed8; " +
+                "pressedBackground: #1e40af; " +
+                "default.background: #2563eb; " +
+                "default.foreground: #ffffff; " +
+                "default.hoverBackground: #1d4ed8; " +
+                "default.pressedBackground: #1e40af; " +
+                "default.borderWidth: 0;" +
+                "margin: 6, 14, 6, 14"
+
         );
         btnSave.addActionListener(e -> {
             try {

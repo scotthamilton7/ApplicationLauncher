@@ -37,13 +37,6 @@ public class AppWindow extends JFrame {
             e.printStackTrace();
         }
 
-        // Load settings
-        try {
-            SettingsStorage.load();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
         add(createSidebar(), BorderLayout.WEST);
         add(createContentPanel(), BorderLayout.CENTER);
         if (!categories.isEmpty()) setContent(new CategoryPage(categories.getFirst()));
@@ -84,6 +77,20 @@ public class AppWindow extends JFrame {
         } else {
             setContent(new SettingsPage()); // Or an empty-state page if all apps were deleted
         }
+
+        revalidate();
+        repaint();
+    }
+
+    public void reloadUI() {
+        BorderLayout layout = (BorderLayout) getContentPane().getLayout();
+        Component oldSidebar = layout.getLayoutComponent(BorderLayout.WEST);
+        if (oldSidebar != null) {
+            remove(oldSidebar);
+        }
+        add(createSidebar(), BorderLayout.WEST);
+
+        setContent(new SettingsPage());
 
         revalidate();
         repaint();

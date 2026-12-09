@@ -1,6 +1,7 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
 import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
+import io.github.scotthamilton7.applicationlauncher.io.TextManager;
 import io.github.scotthamilton7.applicationlauncher.launcher.Launcher;
 import io.github.scotthamilton7.applicationlauncher.structures.App;
 
@@ -127,8 +128,8 @@ public class AppCard extends JPanel {
      * @return the application launch button
      */
     private JButton createLaunchButton() {
-        JButton btnLaunch = new JButton("Launch");
-        btnLaunch.setToolTipText("Launch " + app.getName());
+        JButton btnLaunch = new JButton(TextManager.get("launcher.launch"));
+        btnLaunch.setToolTipText(TextManager.get("launcher.launch_app", app.getName()));
 
         // Center text and set cursor
         btnLaunch.setHorizontalAlignment(SwingConstants.CENTER);
@@ -158,7 +159,7 @@ public class AppCard extends JPanel {
 
     private JButton createConfigButton() {
         JButton btnConfig = new JButton("⋮");
-        btnConfig.setToolTipText("Configure " + app.getName());
+        btnConfig.setToolTipText(TextManager.get("launcher.edit_app", app.getName()));
 
         // Fixed 32x32 square to match the Launch button's height
         Dimension size = new Dimension(32, 32);
