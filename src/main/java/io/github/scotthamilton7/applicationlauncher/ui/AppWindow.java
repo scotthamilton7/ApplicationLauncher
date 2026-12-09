@@ -1,7 +1,6 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
 import io.github.scotthamilton7.applicationlauncher.io.AppConfig;
-import io.github.scotthamilton7.applicationlauncher.io.SettingsStorage;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
 
 import javax.swing.*;
@@ -29,19 +28,22 @@ public class AppWindow extends JFrame {
      */
     public AppWindow() {
         configureWindow();
-
-        try {
-            this.categories = AppConfig.loadCategories();
-        } catch (IOException e) {
-            System.err.println("Failed to load apps.csv:");
-            e.printStackTrace();
-        }
+        reloadCategories();
 
         add(createSidebar(), BorderLayout.WEST);
         add(createContentPanel(), BorderLayout.CENTER);
         if (!categories.isEmpty()) setContent(new CategoryPage(categories.getFirst()));
 
         setVisible(true);
+    }
+
+    public void reloadCategories() {
+        try {
+            this.categories = AppConfig.loadCategories();
+        } catch (IOException e) {
+            System.err.println("Failed to load apps.csv:");
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -65,6 +67,8 @@ public class AppWindow extends JFrame {
 
     public void refreshAfterConfigChange(Category categoryToShow) {
         // Rebuild sidebar so new or deleted categories appear immediately
+        reloadCategories();
+
         BorderLayout layout = (BorderLayout) getContentPane().getLayout();
         Component oldSidebar = layout.getLayoutComponent(BorderLayout.WEST);
         if (oldSidebar != null) {
