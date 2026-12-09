@@ -1,6 +1,7 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
 import io.github.scotthamilton7.applicationlauncher.io.AppConfig;
+import io.github.scotthamilton7.applicationlauncher.io.SettingsStorage;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
 
 import javax.swing.*;
@@ -34,6 +35,13 @@ public class AppWindow extends JFrame {
         } catch (IOException e) {
             System.err.println("Failed to load apps.csv:");
             e.printStackTrace();
+        }
+
+        // Load settings
+        try {
+            SettingsStorage.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
 
         add(createSidebar(), BorderLayout.WEST);
