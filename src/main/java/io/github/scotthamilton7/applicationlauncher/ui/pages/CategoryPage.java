@@ -1,6 +1,9 @@
-package io.github.scotthamilton7.applicationlauncher.ui;
+package io.github.scotthamilton7.applicationlauncher.ui.pages;
 
-import io.github.scotthamilton7.applicationlauncher.layout.WrapLayout;
+import io.github.scotthamilton7.applicationlauncher.ui.components.AppCard;
+import io.github.scotthamilton7.applicationlauncher.ui.components.SmoothScrollPane;
+import io.github.scotthamilton7.applicationlauncher.ui.components.TitleLabel;
+import io.github.scotthamilton7.applicationlauncher.ui.layouts.WrapLayout;
 import io.github.scotthamilton7.applicationlauncher.structures.App;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
 

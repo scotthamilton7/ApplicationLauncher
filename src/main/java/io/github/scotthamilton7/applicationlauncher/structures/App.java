@@ -1,6 +1,6 @@
 package io.github.scotthamilton7.applicationlauncher.structures;
 
-import io.github.scotthamilton7.applicationlauncher.ui.SharpImageIcon;
+import io.github.scotthamilton7.applicationlauncher.ui.components.SharpImageIcon;
 
 import javax.swing.*;
 import java.util.ArrayList;

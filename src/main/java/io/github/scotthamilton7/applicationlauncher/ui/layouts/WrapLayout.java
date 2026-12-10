@@ -13,7 +13,7 @@
  * Licensed under the MIT License. See /res/licences/NOTICE.txt for full license text.
  */
 
-package io.github.scotthamilton7.applicationlauncher.layout;
+package io.github.scotthamilton7.applicationlauncher.ui.layouts;
 
 import java.awt.*;
 import javax.swing.JScrollPane;

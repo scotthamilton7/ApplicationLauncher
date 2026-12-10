@@ -1,9 +1,12 @@
-package io.github.scotthamilton7.applicationlauncher.ui;
+package io.github.scotthamilton7.applicationlauncher.ui.components;
 
 import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
 import io.github.scotthamilton7.applicationlauncher.io.TextManager;
 import io.github.scotthamilton7.applicationlauncher.launcher.Launcher;
 import io.github.scotthamilton7.applicationlauncher.structures.App;
+import io.github.scotthamilton7.applicationlauncher.ui.AppWindow;
+import io.github.scotthamilton7.applicationlauncher.ui.dialogs.AppConfigDialog;
+import io.github.scotthamilton7.applicationlauncher.ui.styles.Colors;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

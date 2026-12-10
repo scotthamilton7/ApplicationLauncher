@@ -1,4 +1,6 @@
-package io.github.scotthamilton7.applicationlauncher.ui;
+package io.github.scotthamilton7.applicationlauncher.ui.components;
+
+import io.github.scotthamilton7.applicationlauncher.ui.styles.Colors;
 
 import javax.swing.*;
 import java.awt.*;
