@@ -2,6 +2,7 @@ package io.github.scotthamilton7.applicationlauncher.ui;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import java.awt.*;
 
 /**
  * Subclass of {@link JLabel} which adds more spacing to the border
@@ -17,7 +18,7 @@ public class InfoLabel extends JLabel {
      * Constructs a new {@link InfoLabel} with no text
      */
     public InfoLabel() {
-        setBorder(defaultBorder);
+        this(null);
     }
 
     /**
@@ -28,6 +29,34 @@ public class InfoLabel extends JLabel {
         super(text);
 
         setBorder(defaultBorder);
+        ToolTipManager.sharedInstance().registerComponent(this);
+    }
+
+    @Override
+    public String getToolTipText() {
+        return isTruncated(this) ? getText() : null;
+    }
+
+    /**
+     * Check if a JLabel has been truncated (i.e. text cut off and ends with ...)
+     * @param label The JLabel to check
+     * @return Whether the label has been truncated
+     */
+    public static boolean isTruncated(JLabel label) {
+        String text = label.getText();
+        if (text == null || text.isEmpty() || label.getWidth() <= 0) {
+            return false;
+        }
+
+        FontMetrics fm = label.getFontMetrics(label.getFont());
+        Insets insets = label.getInsets();
+        int availableWidth = label.getWidth() - insets.left - insets.right;
+
+        if (label.getIcon() != null) {
+            availableWidth -= label.getIcon().getIconWidth() + label.getIconTextGap();
+        }
+
+        return fm.stringWidth(text) > availableWidth;
     }
 
 }
