@@ -1,5 +1,7 @@
 package io.github.scotthamilton7.applicationlauncher.launcher;
 
+import io.github.scotthamilton7.applicationlauncher.info.SystemDetails;
+
 import javax.swing.*;
 import java.io.File;
 import java.io.IOException;
@@ -14,9 +16,9 @@ public final class Launcher {
         List<String> cmd;
         String os = System.getProperty("os.name").toLowerCase();
 
-        if (os.contains("linux")) {
+        if (SystemDetails.isLinux()) {
             cmd = getLinuxCommand(command, args);
-        } else if (os.contains("mac")) {
+        } else if (SystemDetails.isMac()) {
             cmd = getMacCommand(command, args);
         } else {
             JOptionPane.showMessageDialog(null, "Unsupported operating system: " + os);

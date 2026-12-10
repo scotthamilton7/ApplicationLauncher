@@ -1,5 +1,6 @@
 package io.github.scotthamilton7.applicationlauncher.ui;
 
+import io.github.scotthamilton7.applicationlauncher.info.SystemDetails;
 import io.github.scotthamilton7.applicationlauncher.io.AppConfig;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
 
@@ -24,6 +25,11 @@ public class AppWindow extends JFrame {
     private List<Category> categories;
 
     /**
+     * The menubar associated with this AppWindow
+     */
+    private AppMenuBar appMenuBar;
+
+    /**
      * Constructs an {@link AppWindow} and adds a sidebar and content panel
      */
     public AppWindow() {
@@ -33,6 +39,11 @@ public class AppWindow extends JFrame {
         add(createSidebar(), BorderLayout.WEST);
         add(createContentPanel(), BorderLayout.CENTER);
         if (!categories.isEmpty()) setContent(new CategoryPage(categories.getFirst()));
+
+        if (SystemDetails.isMac()) {
+            this.appMenuBar = new AppMenuBar(this);
+            setJMenuBar(appMenuBar);
+        }
 
         setVisible(true);
     }
@@ -106,6 +117,12 @@ public class AppWindow extends JFrame {
 
         setContent(new SettingsPage());
 
+        // Reload menu bar if one exists
+        if (appMenuBar != null) {
+            appMenuBar = new  AppMenuBar(this);
+            setJMenuBar(appMenuBar);
+        }
+
         revalidate();
         repaint();
     }
@@ -132,6 +149,11 @@ public class AppWindow extends JFrame {
 
         pnlContentContainer.revalidate();
         pnlContentContainer.repaint();
+
+        if (appMenuBar != null) {
+            Category active = (page instanceof CategoryPage cat) ? cat.getCategory() : null;
+            appMenuBar.rebuildCategoriesMenu(active);
+        }
     }
 
     public List<Category> getCategories() {
