@@ -55,4 +55,8 @@ public class CategoryPage extends ContentPage {
         return scrollPane;
     }
 
+    public Category getCategory() {
+        return category;
+    }
+
 }

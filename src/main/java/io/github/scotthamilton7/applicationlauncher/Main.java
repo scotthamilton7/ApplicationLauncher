@@ -1,6 +1,7 @@
 package io.github.scotthamilton7.applicationlauncher;
 
 import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
+import io.github.scotthamilton7.applicationlauncher.info.SystemDetails;
 import io.github.scotthamilton7.applicationlauncher.io.SettingsStorage;
 import io.github.scotthamilton7.applicationlauncher.ui.AppWindow;
 
@@ -29,6 +30,12 @@ public class Main {
             SettingsStorage.load();
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+
+        // If running on macOS, use native menubar
+        if (SystemDetails.isMac()) {
+            System.setProperty("apple.laf.useScreenMenuBar", "true");
+            System.setProperty("apple.awt.application.name", "Application Launcher");
         }
 
         FlatLightLaf.setup();
