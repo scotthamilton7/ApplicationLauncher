@@ -1,4 +1,4 @@
-package io.github.scotthamilton7.applicationlauncher.ui;
+package io.github.scotthamilton7.applicationlauncher.ui.components;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

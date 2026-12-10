@@ -1,8 +1,10 @@
-package io.github.scotthamilton7.applicationlauncher.ui;
+package io.github.scotthamilton7.applicationlauncher.ui.pages;
 
 import io.github.scotthamilton7.applicationlauncher.info.AppDetails;
 import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
 import io.github.scotthamilton7.applicationlauncher.io.TextManager;
+import io.github.scotthamilton7.applicationlauncher.ui.*;
+import io.github.scotthamilton7.applicationlauncher.ui.components.*;
 
 import javax.swing.*;
 import java.awt.*;

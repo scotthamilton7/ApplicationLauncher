@@ -1,9 +1,14 @@
-package io.github.scotthamilton7.applicationlauncher.ui;
+package io.github.scotthamilton7.applicationlauncher.ui.pages;
 
 import io.github.scotthamilton7.applicationlauncher.i18n.Language;
 import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
 import io.github.scotthamilton7.applicationlauncher.io.SettingsStorage;
 import io.github.scotthamilton7.applicationlauncher.io.TextManager;
+import io.github.scotthamilton7.applicationlauncher.ui.*;
+import io.github.scotthamilton7.applicationlauncher.ui.components.InfoCard;
+import io.github.scotthamilton7.applicationlauncher.ui.components.SmoothScrollPane;
+import io.github.scotthamilton7.applicationlauncher.ui.components.SubTitle;
+import io.github.scotthamilton7.applicationlauncher.ui.components.TitleLabel;
 
 import javax.swing.*;
 import java.awt.*;

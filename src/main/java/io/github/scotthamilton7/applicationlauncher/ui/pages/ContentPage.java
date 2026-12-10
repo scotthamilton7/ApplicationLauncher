@@ -1,4 +1,7 @@
-package io.github.scotthamilton7.applicationlauncher.ui;
+package io.github.scotthamilton7.applicationlauncher.ui.pages;
+
+import io.github.scotthamilton7.applicationlauncher.ui.AppWindow;
+import io.github.scotthamilton7.applicationlauncher.ui.styles.Colors;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

@@ -3,6 +3,10 @@ package io.github.scotthamilton7.applicationlauncher.ui;
 import io.github.scotthamilton7.applicationlauncher.info.SystemDetails;
 import io.github.scotthamilton7.applicationlauncher.io.AppConfig;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
+import io.github.scotthamilton7.applicationlauncher.ui.styles.Colors;
+import io.github.scotthamilton7.applicationlauncher.ui.pages.CategoryPage;
+import io.github.scotthamilton7.applicationlauncher.ui.pages.ContentPage;
+import io.github.scotthamilton7.applicationlauncher.ui.pages.SettingsPage;
 
 import javax.swing.*;
 import java.awt.*;

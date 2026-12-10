@@ -1,4 +1,4 @@
-package io.github.scotthamilton7.applicationlauncher.ui;
+package io.github.scotthamilton7.applicationlauncher.ui.dialogs;
 
 import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
 import io.github.scotthamilton7.applicationlauncher.io.AppConfig;
@@ -6,7 +6,9 @@ import io.github.scotthamilton7.applicationlauncher.io.AppPaths;
 import io.github.scotthamilton7.applicationlauncher.io.TextManager;
 import io.github.scotthamilton7.applicationlauncher.structures.App;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
-import org.w3c.dom.Text;
+import io.github.scotthamilton7.applicationlauncher.ui.*;
+import io.github.scotthamilton7.applicationlauncher.ui.components.*;
+import io.github.scotthamilton7.applicationlauncher.ui.styles.Colors;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

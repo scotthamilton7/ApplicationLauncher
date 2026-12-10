@@ -4,6 +4,11 @@ import io.github.scotthamilton7.applicationlauncher.info.AppSettings;
 import io.github.scotthamilton7.applicationlauncher.io.AppPaths;
 import io.github.scotthamilton7.applicationlauncher.io.TextManager;
 import io.github.scotthamilton7.applicationlauncher.structures.Category;
+import io.github.scotthamilton7.applicationlauncher.ui.dialogs.AppConfigDialog;
+import io.github.scotthamilton7.applicationlauncher.ui.pages.AboutPage;
+import io.github.scotthamilton7.applicationlauncher.ui.pages.CategoryPage;
+import io.github.scotthamilton7.applicationlauncher.ui.pages.LicensePage;
+import io.github.scotthamilton7.applicationlauncher.ui.pages.SettingsPage;
 
 import javax.swing.*;
 import java.awt.*;

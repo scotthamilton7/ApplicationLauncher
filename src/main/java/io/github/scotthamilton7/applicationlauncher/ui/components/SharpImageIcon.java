@@ -1,4 +1,4 @@
-package io.github.scotthamilton7.applicationlauncher.ui;
+package io.github.scotthamilton7.applicationlauncher.ui.components;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
